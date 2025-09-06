@@ -1,0 +1,78 @@
+:root {
+
+    --darker-blue:   hsla(208,100%,43%,1);
+    --light-blue:    hsla(194,100%,43%,1);
+    --light-yellow:  hsla(48,100%,43%,1);
+    --dark-yellow:   hsla(44,100%,43%,1);
+    --accent-purple: hsla(242,100%,43%,1);
+
+    --slightBlur: blur(3px);
+    --moderateBlur: blur(5px);
+    --intenseBlur: blur(7px);
+
+}
+
+@property --darkerblue-x  { syntax: '<percentage>'; initial-value: 52%; inherits: false; }
+
+@property --darkerblue-y  { syntax: '<percentage>'; initial-value: 28%; inherits: false; }
+
+@property --lightblue-x   { syntax: '<percentage>'; initial-value: 52%; inherits: false; }
+
+@property --lightblue-y   { syntax: '<percentage>'; initial-value: 70%; inherits: false; }
+
+@property --purple1-x     { syntax: '<percentage>'; initial-value:  0%; inherits: false; }
+
+@property --purple1-y     { syntax: '<percentage>'; initial-value:  0%; inherits: false; }
+
+@property --purple2-x     { syntax: '<percentage>'; initial-value: 72%; inherits: false; }
+
+@property --purple2-y     { syntax: '<percentage>'; initial-value: 74%; inherits: false; }
+
+@property --lightyellow-x { syntax: '<percentage>'; initial-value: 18%; inherits: false; }
+
+@property --lightyellow-y { syntax: '<percentage>'; initial-value: 37%; inherits: false; }
+
+@property --darkyellow-x  { syntax: '<percentage>'; initial-value: 80%; inherits: false; }
+
+@property --darkyellow-y  { syntax: '<percentage>'; initial-value: 50%; inherits: false; }
+
+body {
+    width: 100vw;
+    height: 100vh;
+    padding: 0;
+    margin: 0;
+}
+
+.spectrum-background {
+    position: absolute;
+    top: -2.5%;
+    left: -2.5%;
+    z-index: -3;
+    background-color: var(--light-blue);
+    
+    background-image:
+        radial-gradient(at var(--purple1-x)     var(--purple1-y)    , var(--accent-purple) 0px  , transparent 50%),
+        radial-gradient(at var(--darkerblue-x)  var(--darkerblue-y) , var(--darker-blue) 0px    , transparent 50%),
+        radial-gradient(at var(--lightyellow-x) var(--lightyellow-y), var(--light-yellow) 0px   , transparent 50%),
+        radial-gradient(at var(--darkyellow-x)  var(--darkyellow-y) , var(--dark-yellow) 0px    , transparent 50%),
+        radial-gradient(at var(--lightblue-x)   var(--lightblue-y)  , var(--light-blue) 0px     , transparent 50%),
+        radial-gradient(at var(--purple2-x)     var(--purple2-y)    , var(--accent-purple) 0px  , transparent 50%);
+
+    height: 105%;
+    width: 105%;
+
+    transition: --darkerblue-x  1s cubic-bezier(0.075, 0.82, 0.165, 1),
+                --darkerblue-y  1s cubic-bezier(0.075, 0.82, 0.165, 1),
+                --lightyellow-x 1s cubic-bezier(0.075, 0.82, 0.165, 1),
+                --lightyellow-y 1s cubic-bezier(0.075, 0.82, 0.165, 1),
+                --darkyellow-x  1s cubic-bezier(0.075, 0.82, 0.165, 1),
+                --darkyellow-y  1s cubic-bezier(0.075, 0.82, 0.165, 1),
+                --purple1-x     1s cubic-bezier(0.075, 0.82, 0.165, 1),
+                --purple2-x     1s cubic-bezier(0.075, 0.82, 0.165, 1),
+                --purple1-y     1s cubic-bezier(0.075, 0.82, 0.165, 1),
+                --purple2-y     1s cubic-bezier(0.075, 0.82, 0.165, 1),
+                --lightblue-x   1s cubic-bezier(0.075, 0.82, 0.165, 1),
+                --lightblue-y   1s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+    filter: blur(12px);
+}
